@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Upscaler Pro</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="pta-container">
+        <header class="pta-header">
+            <div class="pta-header-left">
+                <div class="pta-title">UPSCALER PRO</div>
+                <div id="pta-gpu-indicator" class="pta-status-dot"></div>
+            </div>
+            <div id="pta-gpu-text" class="pta-status-text">WebGPU READY</div>
+        </header>
+
+        <main class="pta-main">
+            <!-- Upload Area -->
+            <div id="drop-area" class="pta-upload-card">
+                <div class="pta-upload-icon">✦</div>
+                <div class="pta-label">DROP IMAGE OR VIDEO</div>
+                <input type="file" id="file-input" hidden accept="image/*,video/*">
+                <button id="select-btn" class="pta-btn-primary">SELECT FILE</button>
+            </div>
+
+            <!-- Controls (Hidden until file selected) -->
+            <div id="controls" class="pta-controls" style="display: none;">
+                <div class="pta-control-group">
+                    <label class="pta-label">SCALE</label>
+                    <select id="scale-factor" class="pta-select">
+                        <option value="2">2X (Sharp)</option>
+                        <option value="4">4X (Ultra HD)</option>
+                    </select>
+                </div>
+                <div class="pta-control-group">
+                    <label class="pta-label">DETAIL MODE</label>
+                    <div class="pta-toggle-group">
+                        <button class="pta-toggle-btn active" data-mode="balanced">Balanced</button>
+                        <button class="pta-toggle-btn" data-mode="generative">Generative</button>
+                    </div>
+                </div>
+                <button id="process-btn" class="pta-btn-process">ENHANCE NOW</button>
+            </div>
+
+            <!-- Progress Indicator (Hidden by default) -->
+            <div id="progress-container" class="pta-progress-container" style="display: none;">
+                <div class="pta-progress-info">
+                    <span id="progress-status">PROCESSING...</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="pta-progress-track">
+                    <div id="progress-bar" class="pta-progress-bar"></div>
+                </div>
+            </div>
+
+            <!-- Result Viewer (Hidden until processed) -->
+            <div id="result-container" class="pta-result-card" style="display: none;">
+                <div class="pta-comparison">
+                    <canvas id="result-canvas"></canvas>
+                    <div class="pta-slider"></div>
+                </div>
+                <button id="download-btn" class="pta-btn-primary">DOWNLOAD</button>
+            </div>
+        </main>
+
+        <footer class="pta-footer">
+            <a href="https://instagram.com/i_am__arpittt" target="_blank" class="pta-author-link">Made by Arpit</a>
+        </footer>
+    </div>
+    <script type="module" src="upscaler.js"></script>
+</body>
+
+</html>

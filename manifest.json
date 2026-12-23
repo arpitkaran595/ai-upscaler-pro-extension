@@ -1,0 +1,19 @@
+{
+    "manifest_version": 3,
+    "name": "AI Upscaler Pro",
+    "description": "Premium, local-first image and video upscaler. Uses WebGPU for zero-cost, unlimited AI enhancements.",
+    "version": "0.1.0",
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "permissions": [
+        "storage",
+        "activeTab"
+    ],
+    "content_security_policy": {
+        "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; connect-src https://huggingface.co https://cdn-lfs.huggingface.co; object-src 'self'"
+    },
+    "icons": {
+        "128": "icon128.png"
+    }
+}
